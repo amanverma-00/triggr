@@ -35,7 +35,7 @@ export const UpgradeModal = ({
                 <AlertDialogCancel>
                     Cancel
                 </AlertDialogCancel>
-                <AlertDialogAction onClick={() => onOpenChange(false)}>
+                <AlertDialogAction onClick={() => { window.location.href = "/api/polar/checkout" }}>
                     Upgrade Now
                 </AlertDialogAction>
             </AlertDialogFooter>

@@ -3,6 +3,7 @@ import { initTRPC, TRPCError } from '@trpc/server';
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import superjson from 'superjson';
+import { hasActiveSubscription } from '@/lib/polar';
 export const createTRPCContext = cache(async () => {
   /**
    * @see: https://trpc.io/docs/server/context
@@ -39,5 +40,10 @@ export const protectedProcedure = baseProcedure.use(async ({ctx, next}) => {
 })
 
 export const premiumProcedure = protectedProcedure.use(
-  async ({ ctx, next }) => next({ ctx })
+  async ({ ctx, next }) => {
+    if (!(await hasActiveSubscription(ctx.auth.user.id))) {
+      throw new TRPCError({ code: 'FORBIDDEN', message: 'Pro subscription required' });
+    }
+    return next({ ctx });
+  }
 )
