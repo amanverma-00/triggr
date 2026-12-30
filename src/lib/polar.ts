@@ -23,7 +23,7 @@ export async function hasActiveSubscription(userId: string) {
     );
   } catch (error) {
     // Polar has no customer record before the first checkout.
-    if (typeof error === "object" && error !== null && "status" in error && error.status === 404) {
+    if (typeof error === "object" && error !== null && "statusCode" in error && error.statusCode === 404) {
       return false;
     }
     throw error;
