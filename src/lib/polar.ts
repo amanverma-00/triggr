@@ -12,6 +12,7 @@ export function getPolar() {
 
 export async function hasActiveSubscription(userId: string) {
   const productId = process.env.POLAR_PRODUCT_ID;
+  const trialProductId = process.env.POLAR_TRIAL_PRODUCT_ID;
   if (!productId) {
     throw new Error("POLAR_PRODUCT_ID is not configured");
   }
@@ -19,7 +20,9 @@ export async function hasActiveSubscription(userId: string) {
   try {
     const state = await getPolar().customers.getStateExternal(userId);
     return state.active_subscriptions.some(
-      (subscription) => subscription.product_id === productId,
+      (subscription) =>
+        subscription.product_id === productId ||
+        (Boolean(trialProductId) && subscription.product_id === trialProductId),
     );
   } catch (error) {
     // Polar has no customer record before the first checkout.
